@@ -1001,37 +1001,9 @@
   }
 }
 
-.typing-text::before {
-  content: "Aspiring Software Developer";
-  animation: typingTitle 12s infinite;
-}
-
 .typing-cursor {
   color: #8fe3c0;
   animation: cursorBlink 0.7s infinite;
-}
-
-@keyframes typingTitle {
-
-  0%,
-  24% {
-    content: "Aspiring Software Developer";
-  }
-
-  25%,
-  49% {
-    content: "Java Developer";
-  }
-
-  50%,
-  74% {
-    content: "Full Stack Developer";
-  }
-
-  75%,
-  99% {
-    content: "Problem Solver";
-  }
 }
 
 @keyframes cursorBlink {
