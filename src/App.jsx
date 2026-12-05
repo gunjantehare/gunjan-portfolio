@@ -536,7 +536,7 @@ function App() {
           </p>
         </form>
 
-        ```jsx
+
         <footer className="portfolio-footer">
           <div className="footer-main">
             <div className="footer-brand">
@@ -582,7 +582,7 @@ function App() {
             <a href="#home">BACK TO TOP ↑</a>
           </div>
         </footer>
-        ```
+
       </section>
     </div>
   )
