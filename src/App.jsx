@@ -7,10 +7,10 @@ import { FaLinkedin, FaGithub, FaEnvelope } from 'react-icons/fa'
 
 function App() {
   const titles = [
-    "I'm an Aspiring Software Developer",
-    "I'm a Java Developer",
-    "I'm a Full Stack Developer",
-    "I'm a Problem Solver"
+    "Aspiring Software Developer",
+    "Java Developer",
+    "Full Stack Developer",
+    "Problem Solver"
   ]
 
   const [titleIndex, setTitleIndex] = useState(0)
