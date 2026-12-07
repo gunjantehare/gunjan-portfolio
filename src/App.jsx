@@ -4,6 +4,9 @@ import Terminal from './Terminal'
 import CodingProfiles from './CodingProfiles'
 import { useEffect, useState } from 'react'
 import { FaLinkedin, FaGithub, FaEnvelope } from 'react-icons/fa'
+import HeroVisual from './HeroVisual'
+import CursorSpark from './CursorSpark'
+
 
 function App() {
   const titles = [
@@ -41,6 +44,7 @@ function App() {
   }, [displayText, deleting, titleIndex])
   return (
     <div className="portfolio">
+      <CursorSpark />
 
       {/* Navigation */}
       <nav className="navbar">
@@ -62,57 +66,67 @@ function App() {
       {/* Home Section */}
 
       <section id="home" className="hero">
-        <div className="hero-content">
 
-          <p className="hero-intro">
-            <span className="intro-line"></span>
-            HELLO, I'M
-          </p>
+        <div className="hero-main">
 
-          <h1 className="hero-name">
-            Gunjan <span>Tehare.</span>
-          </h1>
+          <div className="hero-content">
 
-          <h2 className="hero-role">
-            <span className="typing-text">{displayText}</span>
-            <span className="typing-cursor">|</span>
-          </h2>
+            <p className="hero-intro">
+              <span className="intro-line"></span>
+              HELLO, I'M
+            </p>
 
-          <div className="availability-badge">
-            <span className="availability-dot"></span>
-            Open to Internships & Full-Time Opportunities
+            <h1 className="hero-name">
+              Gunjan <span>Tehare.</span>
+            </h1>
+
+            <h2 className="hero-role">
+              <span className="typing-text">{displayText}</span>
+              <span className="typing-cursor">|</span>
+            </h2>
+
+            <div className="availability-badge">
+              <span className="availability-dot"></span>
+              Open to Internships & Full-Time Opportunities
+            </div>
+
+            <p className="hero-description">
+              B.Tech Information Technology student passionate
+              about building software, solving problems, and
+              developing impactful applications. Currently
+              strengthening my skills in Java, DSA, and
+              Full Stack Development.
+            </p>
+
+            <div className="hero-actions">
+              <a href="#projects" className="hero-btn hero-primary">
+                Explore My Work →
+              </a>
+
+              <a href="#contact" className="hero-btn hero-secondary">
+                Let's Connect
+              </a>
+
+              <a
+                href="/Gunjan_Tehare_Resume.pdf"
+                download="Gunjan_Tehare_Resume.pdf"
+                className="hero-btn hero-secondary"
+              >
+                Download Resume ↓
+              </a>
+            </div>
+
           </div>
 
-          <p className="hero-description">
-            B.Tech Information Technology student passionate
-            about building software, solving problems, and
-            developing impactful applications. Currently
-            strengthening my skills in Java, DSA, and
-            Full Stack Development.
-          </p>
-
-          <div className="hero-actions">
-            <a href="#projects" className="hero-btn hero-primary">
-              Explore My Work →
-            </a>
-
-            <a href="#contact" className="hero-btn hero-secondary">
-              Let's Connect
-            </a>
-
-            <a
-              href="/Gunjan_Tehare_Resume.pdf"
-              download="Gunjan_Tehare_Resume.pdf"
-              className="hero-btn hero-secondary"
-            >
-              Download Resume ↓
-            </a>
-          </div>
+          <HeroVisual />
 
         </div>
 
         <Terminal />
+
       </section>
+
+
 
 
       {/* About Section */}

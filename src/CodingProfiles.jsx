@@ -73,12 +73,20 @@ function CodingProfiles() {
                 const profileData = await profileResponse.json()
                 const streakData = await streakResponse.json()
 
+                console.log("LeetCode profile data:", profileData)
+                console.log(
+                    "Submission calendar:",
+                    profileData.matchedUser?.userCalendar?.submissionCalendar
+                )
+
                 if (!profileData.matchedUser) {
                     throw new Error('LeetCode user not found')
                 }
 
                 setLeetcode(profileData.matchedUser)
                 setLeetcodeStreak(streakData)
+
+
             } catch (error) {
                 console.error('LeetCode error:', error)
             }
@@ -221,6 +229,7 @@ function CodingProfiles() {
                                     </strong>
                                 </div>
                             </div>
+
                         </>
                     )}
                 </div>
