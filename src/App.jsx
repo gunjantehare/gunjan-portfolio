@@ -5,7 +5,7 @@ import CodingProfiles from './CodingProfiles'
 import { useEffect, useState } from 'react'
 import { FaLinkedin, FaGithub, FaEnvelope } from 'react-icons/fa'
 import HeroVisual from './HeroVisual'
-import CursorSpark from './CursorSpark'
+
 
 
 function App() {
@@ -44,7 +44,7 @@ function App() {
   }, [displayText, deleting, titleIndex])
   return (
     <div className="portfolio">
-      <CursorSpark />
+
 
       {/* Navigation */}
       <nav className="navbar">
