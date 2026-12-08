@@ -49,18 +49,25 @@ function App() {
       {/* Navigation */}
       <nav className="navbar">
         <div className="logo-mark">
-          <svg viewBox="0 0 44 44" aria-label="Gunjan logo" role="img">
+          <svg viewBox="0 0 60 50" role="img" aria-label="GT logo">
             <path
-              d="M35 14 A15 15 0 1 0 36 27 H26"
+              d="M27 8 H12 A10 10 0 0 0 2 18 V34 A10 10 0 0 0 12 44 H27 V27 H17"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M29 8 H55 M42 8 V43"
               fill="none"
               stroke="currentColor"
               strokeWidth="5"
               strokeLinecap="round"
             />
             <path
-              d="M35 2 L37 7 L42 9 L37 11 L35 16 L33 11 L28 9 L33 7 Z"
-              fill="currentColor"
-              className="logo-spark"
+              d="M49 1 L51 6 L56 8 L51 10 L49 15 L47 10 L42 8 L47 6 Z"
+              fill="#c2ffe5"
             />
           </svg>
         </div>
