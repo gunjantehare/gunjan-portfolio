@@ -48,29 +48,41 @@ function App() {
 
       {/* Navigation */}
       <nav className="navbar">
+
+
         <div className="logo-mark">
-          <svg viewBox="0 0 60 50" role="img" aria-label="GT logo">
+          <svg
+            viewBox="0 0 58 52"
+            role="img"
+            aria-label="G logo"
+          >
+            {/* Rounded G */}
             <path
-              d="M27 8 H12 A10 10 0 0 0 2 18 V34 A10 10 0 0 0 12 44 H27 V27 H17"
+              d="M44 12
+         C39 6 32 3 24 3
+         C12 3 3 13 3 26
+         C3 39 12 48 25 48
+         C37 48 46 39 47 27
+         H28"
               fill="none"
-              stroke="currentColor"
-              strokeWidth="5"
+              stroke="#8fe3c0"
+              strokeWidth="5.5"
               strokeLinecap="round"
               strokeLinejoin="round"
             />
+
             <path
-              d="M29 8 H55 M42 8 V43"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="5"
-              strokeLinecap="round"
-            />
-            <path
-              d="M49 1 L51 6 L56 8 L51 10 L49 15 L47 10 L42 8 L47 6 Z"
-              fill="#c2ffe5"
+              d="M47 0
+         C49 6 51 8 58 10
+         C51 12 49 14 47 20
+         C45 14 43 12 36 10
+         C43 8 45 6 47 0Z"
+              fill="#8fe3c0"
             />
           </svg>
         </div>
+
+
 
         <div className="nav-links">
           <div className="nav-links">
