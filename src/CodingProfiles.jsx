@@ -1,6 +1,67 @@
 
 import { useEffect, useState } from 'react'
 
+
+function calculateLeetCodeStreak(calendar) {
+    if (!calendar) {
+        return { currentStreak: 0, longestStreak: 0 }
+    }
+
+    try {
+        const data = typeof calendar === 'string'
+            ? JSON.parse(calendar)
+            : calendar
+
+        const activeDays = [...new Set(
+            Object.entries(data)
+                .filter(([, count]) => Number(count) > 0)
+                .map(([timestamp]) =>
+                    Math.floor(Number(timestamp) / 86400)
+                )
+        )].sort((a, b) => a - b)
+
+        if (activeDays.length === 0) {
+            return { currentStreak: 0, longestStreak: 0 }
+        }
+
+        let longestStreak = 1
+        let streak = 1
+
+        for (let i = 1; i < activeDays.length; i++) {
+            if (activeDays[i] === activeDays[i - 1] + 1) {
+                streak++
+                longestStreak = Math.max(longestStreak, streak)
+            } else {
+                streak = 1
+            }
+        }
+
+        const today = Math.floor(Date.now() / 86400000)
+        const lastActiveDay = activeDays[activeDays.length - 1]
+
+        let currentStreak = 0
+
+        if (lastActiveDay >= today - 1) {
+            currentStreak = 1
+
+            for (let i = activeDays.length - 1; i > 0; i--) {
+                if (activeDays[i] === activeDays[i - 1] + 1) {
+                    currentStreak++
+                } else {
+                    break
+                }
+            }
+        }
+
+        return { currentStreak, longestStreak }
+
+    } catch (error) {
+        console.error('Streak calculation error:', error)
+        return { currentStreak: null, longestStreak: null }
+    }
+}
+
+
 function CodingProfiles() {
     const [github, setGithub] = useState(null)
     const [githubStars, setGithubStars] = useState(0)
@@ -58,34 +119,38 @@ function CodingProfiles() {
         fetchGitHub()
     }, [])
 
+
     useEffect(() => {
         async function fetchLeetCode() {
             try {
-                const [profileResponse, streakResponse] = await Promise.all([
-                    fetch('https://leetinfo-api.vercel.app/api/user?username=gunjantehare07'),
-                    fetch('https://leetinfo-api.vercel.app/api/streak?username=gunjantehare07')
-                ])
+                const profileResponse = await fetch(
+                    'https://leetinfo-api.vercel.app/api/user?username=gunjantehare07'
+                )
 
-                if (!profileResponse.ok || !streakResponse.ok) {
+                if (!profileResponse.ok) {
                     throw new Error('LeetCode request failed')
                 }
 
                 const profileData = await profileResponse.json()
-                const streakData = await streakResponse.json()
 
                 console.log("LeetCode profile data:", profileData)
-                console.log(
-                    "Submission calendar:",
-                    profileData.matchedUser?.userCalendar?.submissionCalendar
-                )
 
                 if (!profileData.matchedUser) {
                     throw new Error('LeetCode user not found')
                 }
 
                 setLeetcode(profileData.matchedUser)
-                setLeetcodeStreak(streakData)
 
+                const calendar =
+                    profileData.matchedUser.submissionCalendar
+
+                console.log("Submission calendar:", calendar)
+
+                const calculatedStreak = calculateLeetCodeStreak(calendar)
+
+                console.log("Calculated streak:", calculatedStreak)
+
+                setLeetcodeStreak(calculatedStreak)
 
             } catch (error) {
                 console.error('LeetCode error:', error)
@@ -94,15 +159,15 @@ function CodingProfiles() {
             // Contest rating is fetched separately.
             try {
                 const query = `
-          query userContestRankingInfo($username: String!) {
-            userContestRanking(username: $username) {
-              rating
-              globalRanking
-              attendedContestsCount
-              topPercentage
-            }
-          }
-        `
+                query userContestRankingInfo($username: String!) {
+                    userContestRanking(username: $username) {
+                        rating
+                        globalRanking
+                        attendedContestsCount
+                        topPercentage
+                    }
+                }
+            `
 
                 const params = new URLSearchParams({
                     query,
@@ -117,8 +182,10 @@ function CodingProfiles() {
                     const result = await response.json()
                     setContest(result.data?.userContestRanking || null)
                 }
+
             } catch (error) {
                 console.error('Contest rating unavailable:', error)
+
             } finally {
                 setLeetcodeLoading(false)
             }
@@ -154,7 +221,6 @@ function CodingProfiles() {
 
             <div className="coding-dashboard">
 
-                {/* LEETCODE CARD */}
                 <div className="coding-card">
                     <div className="coding-card-header">
                         <div>
@@ -234,7 +300,6 @@ function CodingProfiles() {
                     )}
                 </div>
 
-                {/* GITHUB CARD */}
                 <div className="coding-card">
                     <div className="coding-card-header">
                         <div>
